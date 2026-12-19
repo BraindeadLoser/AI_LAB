@@ -1,5 +1,5 @@
 import { createConversation } from "../js/conversations.js";
-import { logEvent } from "../Logging/Event_Logging/event_logger.js";
+import { addLog } from "../js/logSystem.js";
 
 export function newChat({
     chat,
@@ -23,11 +23,4 @@ export function newChat({
 
     chat.innerHTML = "";
 
-    logEvent({
-        type: "ui_click",
-        data: {
-            target:
-                "new_chat_button"
-        }
-    });
 }

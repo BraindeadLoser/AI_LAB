@@ -3,6 +3,7 @@ import {
   deleteConversation,
   updateConversation
 } from "../../js/conversations.js";
+import { addLog } from "../../Logging/Event_Logging/logSystem.js";
 
 export function initializeSidebar({
   toggleSidebar,
@@ -68,8 +69,7 @@ export function renderConversations({
   setMessageSeq,
   chat,
   addMessage,
-  createConversation,
-  logEvent
+  createConversation
 }) {
   const list = document.getElementById("chatList");
   list.innerHTML = "";
@@ -80,6 +80,7 @@ export function renderConversations({
     const item = document.createElement("div");
 
     item.className = "chat-item";
+    item.dataset.action = "conversation_select";
 
     if (conv.id === currentConversation.id) {
       item.style.background = "#0a0b14";
@@ -110,16 +111,12 @@ export function renderConversations({
 
     const delOption = document.createElement("div");
     delOption.innerText = "Delete";
+    delOption.dataset.action = "delete_conversation";
 
     delOption.onclick = (e) => {
       e.stopPropagation();
 
       const isActive = currentConversation.id === conv.id;
-
-      logEvent({
-        type: "ui_click",
-        data: { target: "delete_conversation" }
-      });
 
       deleteConversation(conv.id);
 
@@ -152,12 +149,12 @@ export function renderConversations({
         addMessage,
         createConversation,
         restoreMessages,
-        logEvent
       });
     };
 
     const renameOption = document.createElement("div");
     renameOption.innerText = "Rename";
+    renameOption.dataset.action = "rename_conversation";
 
     renameOption.onclick = (e) => {
       e.stopPropagation();
@@ -177,17 +174,24 @@ export function renderConversations({
         if (ev.key === "Enter") {
           const newTitle = input.value.trim();
 
-          if (newTitle !== "") {
-            logEvent({
-              type: "ui_click",
-              data: { target: "rename_conversation" }
-            });
+if (newTitle !== "") {
+  const oldTitle = conv.title || "New Chat";
 
-            conv.title = newTitle;
+  conv.title = newTitle;
 
-            updateConversation(conv.id, messages);
+  updateConversation(conv.id, messages);
 
-            renderConversations({
+  addLog({
+    type: "CHAT",
+    event: "conversation_renamed",
+    details: {
+      conversationId: conv.id,
+      oldTitle,
+      newTitle
+    }
+  });
+
+  renderConversations({
               currentConversation,
               restoreMessages,
               setCurrentConversation,
@@ -198,7 +202,6 @@ export function renderConversations({
               chat,
               addMessage,
               createConversation,
-              logEvent
             });
           }
         }
@@ -224,11 +227,6 @@ export function renderConversations({
       setMessages(conv.messages);
       setMessageSeq(0);
 
-      logEvent({
-        type: "ui_click",
-        data: { target: "conversation_item" }
-      });
-
       chat.innerHTML = "";
 restoreMessages(conv.messages);
       renderConversations({
@@ -242,7 +240,6 @@ restoreMessages(conv.messages);
         chat,
         addMessage,
         createConversation,
-        logEvent
       });
 
       dropdown.style.display = "none";

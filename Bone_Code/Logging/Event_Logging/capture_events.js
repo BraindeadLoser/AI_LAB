@@ -1,12 +1,3 @@
-import customConsole from "../../UI/Panels/console.js";
-
-function logToConsole(entry) {
-  customConsole.log(
-    entry.type || "INFO",
-    "app",
-    entry.details || {}
-  );
-}
 
 export function captureClickEvent(e) {
   const target = e.target.closest(
@@ -23,7 +14,7 @@ export function captureClickEvent(e) {
     `
   );
 
-  let entry = {
+  const entry = {
     type: "CLICK",
     event: "ui_interaction",
     details: {}
@@ -31,52 +22,36 @@ export function captureClickEvent(e) {
 
   if (!target) {
     entry.details.target = "unknown";
-    visualizeEvent(entry);
     return entry;
   }
 
-  // ---------- Explicit IDs ----------
   switch (target.id) {
     case "sendBtn":
       entry.event = "send_button";
       break;
-
     case "newChatBtn":
       entry.event = "new_chat_button";
       break;
-
     case "devToggle":
       entry.event = "dev_toggle";
       break;
-
     case "consoleToggleBtn":
       entry.event = "console_toggle";
       break;
   }
 
-  // ---------- Sidebar Resize ----------
-  if (
-    target.classList.contains("resize-handle")
-  ) {
+  if (target.classList.contains("resize-handle")) {
     entry.event = "sidebar_resize";
   }
 
-  // ---------- Conversation Selection ----------
-  if (
-    target.classList.contains(
-      "conversation-item"
-    )
-  ) {
+  if (target.classList.contains("conversation-item")) {
     entry.event = "conversation_select";
   }
 
-  // ---------- Future-proof Actions ----------
   if (target.dataset?.action) {
-    entry.event =
-      target.dataset.action;
+    entry.event = target.dataset.action;
   }
 
-  // ---------- Metadata ----------
   entry.details = {
     target:
       target.id ||
@@ -85,55 +60,27 @@ export function captureClickEvent(e) {
       target.tagName
   };
 
-  visualizeEvent(entry);
-
   return entry;
-}
-
-export function visualizeEvent(entry) {
-  logToConsole(entry);
-}
-
-export function logEvent(entry) {
-  visualizeEvent({
-    type: entry.type || "INFO",
-    event: entry.event || "ui_interaction",
-    details: entry.data || entry.details || {}
-  });
 }
 
 export function captureUserMessageEvent(content, index) {
-  const entry = {
+  return {
     type: "USER_MESSAGE",
     event: `message_${index}`,
-    details: {
-      content,
-      index
-    }
+    details: { content, index }
   };
-
-  visualizeEvent(entry);
-
-  return entry;
 }
 
 export function captureAIMessageEvent(content, index) {
-  const entry = {
+  return {
     type: "AI_MESSAGE",
     event: `message_${index}`,
-    details: {
-      content,
-      index
-    }
+    details: { content, index }
   };
-
-  visualizeEvent(entry);
-
-  return entry;
 }
 
 export function captureErrorEvent(err) {
-  const entry = {
+  return {
     type: "ERROR",
     event: "runtime",
     details: {
@@ -143,14 +90,10 @@ export function captureErrorEvent(err) {
       col: err.colno || "unknown"
     }
   };
-
-  visualizeEvent(entry);
-
-  return entry;
 }
 
 export function captureUnhandledPromiseEvent(event) {
-  const entry = {
+  return {
     type: "ERROR",
     event: "unhandled_promise",
     details: {
@@ -159,8 +102,4 @@ export function captureUnhandledPromiseEvent(event) {
         String(event.reason)
     }
   };
-
-  visualizeEvent(entry);
-
-  return entry;
 }
