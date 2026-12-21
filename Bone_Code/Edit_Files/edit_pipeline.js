@@ -8,7 +8,7 @@ import {stopValidation} from "../Edit_Files/validation_runner.js";
 import { captureError } from "../Edit_Files/error_capture.js";
 import { repairRequest } from "../AI/repair_request.js";
 import { repairLoop } from "./repair_loop.js";
-import customConsole from "../UI/Panels/console.js";
+import customConsole from "../UI/Panels/Console/console.js";
 
 export async function generateEditContent(
   retrieval,

@@ -8,9 +8,8 @@
 │   │   ├── stream_handler.js
 │   │   └── tool_executor.js
 │   ├── Algorithms/
-│   │   ├── diff_algorithm/
-│   │   │   └── diff_engine.js
-│   │   └── skills/
+│   │   └── diff_algorithm/
+│   │       └── diff_engine.js
 │   ├── App_Flow/
 │   │   ├── new_chat.js
 │   │   ├── restore_messages.js
@@ -31,27 +30,36 @@
 │   │   ├── retrieval_index.js
 │   │   └── symbol_parser.js
 │   ├── Logging/
-│   │   ├── Code_Logging/
 │   │   └── Event_Logging/
-│   │       └── event_logger.js
+│   │       ├── capture_events.js
+│   │       └── logSystem.js
 │   ├── Modes/
-│   │   ├── Browse_mode/
 │   │   └── Develop_mode/
 │   │       └── develop_mode.js
 │   ├── UI/
 │   │   ├── Buttons/
+│   │   │   ├── console_toggle.js
 │   │   │   └── editApprovalButtons.js
 │   │   ├── Chat/
 │   │   │   └── chat_ui.js
 │   │   ├── Customization/
 │   │   │   └── theme_ui.js
 │   │   ├── Event_Bindings/
-│   │   │   ├── dropdown_handler.js
-│   │   │   └── keyboard_events.js
+│   │   │   └── dropdown_handler.js
 │   │   └── Panels/
-│   │       ├── console.js
-│   │       ├── console_toggle.js
-│   │       └── sidebar_ui.js
+│   │       ├── Console/
+│   │       │   ├── console.js
+│   │       │   ├── console_diff.js
+│   │       │   ├── console_events.js
+│   │       │   ├── console_logger.js
+│   │       │   └── console_renderer.js
+│   │       └── Sidebar/
+│   │           ├── conversation_actions.js
+│   │           ├── conversation_renderer.js
+│   │           ├── sidebar_menu.js
+│   │           ├── sidebar_resize.js
+│   │           ├── sidebar_toggle.js
+│   │           └── sidebar_ui.js
 │   ├── css/
 │   │   └── style.css
 │   ├── html/
@@ -59,11 +67,12 @@
 │   └── js/
 │       ├── Bridge.js
 │       ├── conversations.js
-│       ├── logSystem.js
 │       ├── renderer.js
 │       ├── storage.js
 │       └── test_pipelines.mjs
 ├── Database/
+│   ├── Event_Logging/
+│   │   └── log_events.db
 │   ├── db.js
 │   ├── file_descriptions.db
 │   ├── log_events.db
@@ -73,8 +82,8 @@
 │   ├── Dockerfile
 │   └── docker-compose.yml
 ├── File_Automation/
-│   ├── docx_automation/
 │   └── ppt_automation/
+│       ├── generate_intro.py
 │       ├── generate_pptx.py
 │       ├── generate_topic2.py
 │       └── generate_topic3.py
@@ -121,4 +130,5 @@
 ├── package.json
 ├── preload.js
 ├── runtime_inspector.py
-└── test_exec.js
+├── test_exec.js
+└── ~$ogress Report.docx

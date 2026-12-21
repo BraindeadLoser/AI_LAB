@@ -1,10 +1,6 @@
-import customConsole from "../../UI/Panels/console.js";
-import {
-  enableDevMode,
-  disableDevMode
-} from "../../js/logSystem.js";
-import { logEvent }
-from "../../Logging/Event_Logging/event_logger.js";
+import customConsole from "../../UI/Panels/Console/console.js";
+import {enableDevMode, disableDevMode} from "../../Logging/Event_Logging/logSystem.js";
+import { addLog } from "../../Logging/Event_Logging/logSystem.js";
 const devBtn = document.getElementById("devToggle");
 let devState = false;
 
@@ -30,7 +26,14 @@ async function updateDevelopMode(enabled) {
             }
             devState = true;
             // Log the mode change (will be captured now)
-            logEvent({ type: 'DEV_MODE', data: { status: 'enabled', timestamp: new Date().toISOString() } });
+addLog({
+    type: "DEV_MODE",
+    event: "develop_mode_enabled",
+    details: {
+        status: "enabled",
+        timestamp: new Date().toISOString()
+    }
+});
             console.log("[DevMode] ✓ Develop mode ENABLED - All logging active");
         } else {
             // Disable develop mode in main process
@@ -69,12 +72,37 @@ devBtn.addEventListener("click", () => {
  */
 export async function initializeDevelopMode() {
     try {
-        const mainProcessState = await window.ipc?.getDevelopMode?.();
-        customConsole.setDevelopMode(mainProcessState || false);
-        console.log(`[Init] Develop mode initialized from main process: ${mainProcessState}`);
+        const mainProcessState =
+            await window.ipc?.getDevelopMode?.();
+
+        const enabled = mainProcessState === true;
+
+        devState = enabled;
+        customConsole.setDevelopMode(enabled);
+
+        if (enabled) {
+            devBtn.classList.remove("dev-off");
+            devBtn.classList.add("dev-on");
+        } else {
+            devBtn.classList.remove("dev-on");
+            devBtn.classList.add("dev-off");
+        }
+
+        console.log(
+            `[Init] Develop mode initialized: ${enabled}`
+        );
+
     } catch (err) {
-        console.error("[Init] Failed to initialize develop mode:", err);
+        devState = false;
         customConsole.setDevelopMode(false);
+
+        devBtn.classList.remove("dev-on");
+        devBtn.classList.add("dev-off");
+
+        console.error(
+            "[Init] Failed to initialize develop mode:",
+            err
+        );
     }
 }
 

@@ -4,7 +4,7 @@ import { executeToolPipeline } from "../AI/tool_executor.js";
 import { createTypingIndicator, addMessage } from "../UI/Chat/chat_ui.js";
 import { buildBridgeContext } from "../js/Bridge.js";
 import { updateConversation } from "../js/conversations.js";
-import { logEvent } from "../Logging/Event_Logging/event_logger.js";
+import { addLog } from "../js/logSystem.js";
 
 export async function sendMessage({
     chat,
@@ -92,13 +92,14 @@ export async function sendMessage({
 
     } catch (err) {
 
-        logEvent({
-            type: "error",
-            data: {
-                message: "Error in send function",
-                stack: err.stack
-            }
-        });
+addLog({
+    type: "ERROR",
+    event: "send_function_error",
+    details: {
+        message: err.message,
+        stack: err.stack
+    }
+});
 
         messages.pop();
 

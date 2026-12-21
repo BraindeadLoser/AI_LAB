@@ -1,17 +1,16 @@
 import { sendToAI } from "../AI/ai_client.js";
 import { buildPrompt } from "../AI/prompt_builder.js";
 import { executeToolPipeline } from "../AI/tool_executor.js";
-import {renderConversations,toggleSidebar,enableResize,initializeSidebar} from "../UI/Panels/sidebar_ui.js";
+import {renderConversations,toggleSidebar,enableResize,initializeSidebar} from "../UI/Panels/Sidebar/sidebar_ui.js";
 import {addMessage,createTypingIndicator} from "../UI/Chat/chat_ui.js";
 import { initializeTheme } from "../UI/Customization/theme_ui.js";
 import { createConversation, updateConversation } from "./conversations.js";
 import { getAllConversations } from "./conversations.js";
 import { deleteConversation } from "./conversations.js";
-import {captureUserMessage,captureAIMessage} from "./logSystem.js";
+import { captureUserMessage, captureAIMessage } from "../Logging/Event_Logging/logSystem.js";
 import { initializeDevelopMode } from "../Modes/Develop_mode/develop_mode.js";
 import { initializeConsoleToggle }
-from "../UI/Panels/console_toggle.js";
-import { logEvent } from "../Logging/Event_Logging/event_logger.js";
+from "../UI/Buttons/console_toggle.js";
 import { buildBridgeContext } from "./Bridge.js";
 import { readSandboxFileLines } from "../Fetch_Files/file_access.js";
 //Test starts here
@@ -121,7 +120,6 @@ function newChat() {
   messages = currentConversation.messages;
   messageSeq = 0;
   chat.innerHTML = "";
-  logEvent({ type: 'ui_click', data: { target: 'new_chat_button' } });
 }
 
 document.addEventListener("click", (e) => {
@@ -156,7 +154,6 @@ initializeSidebar({
     chat,
     addMessage,
     createConversation,
-    logEvent
   })
 });
 
@@ -209,5 +206,4 @@ aiColor: document.getElementById("aiColor").value,
     chat,
     addMessage,
     createConversation,
-    logEvent
 });
