@@ -1,7 +1,7 @@
 import { sendToAI } from "../AI/ai_client.js";
 import { buildPrompt } from "../AI/prompt_builder.js";
 import { executeToolPipeline } from "../AI/tool_executor.js";
-import {renderConversations,toggleSidebar,enableResize,initializeSidebar} from "../UI/Panels/sidebar_ui.js";
+import {renderConversations,toggleSidebar,enableResize,initializeSidebar} from "../UI/Panels/Sidebar/sidebar_ui.js";
 import {addMessage,createTypingIndicator} from "../UI/Chat/chat_ui.js";
 import { initializeTheme } from "../UI/Customization/theme_ui.js";
 import { createConversation, updateConversation } from "./conversations.js";

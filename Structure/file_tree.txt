@@ -56,7 +56,13 @@
 │   │       │   ├── console_events.js
 │   │       │   ├── console_logger.js
 │   │       │   └── console_renderer.js
-│   │       └── sidebar_ui.js
+│   │       └── Sidebar/
+│   │           ├── conversation_actions.js
+│   │           ├── conversation_renderer.js
+│   │           ├── sidebar_menu.js
+│   │           ├── sidebar_resize.js
+│   │           ├── sidebar_toggle.js
+│   │           └── sidebar_ui.js
 │   ├── css/
 │   │   └── style.css
 │   ├── html/
