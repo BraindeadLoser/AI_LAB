@@ -8,9 +8,8 @@
 │   │   ├── stream_handler.js
 │   │   └── tool_executor.js
 │   ├── Algorithms/
-│   │   ├── diff_algorithm/
-│   │   │   └── diff_engine.js
-│   │   └── skills/
+│   │   └── diff_algorithm/
+│   │       └── diff_engine.js
 │   ├── App_Flow/
 │   │   ├── new_chat.js
 │   │   ├── restore_messages.js
@@ -31,12 +30,10 @@
 │   │   ├── retrieval_index.js
 │   │   └── symbol_parser.js
 │   ├── Logging/
-│   │   ├── Code_Logging/
 │   │   └── Event_Logging/
 │   │       ├── capture_events.js
 │   │       └── logSystem.js
 │   ├── Modes/
-│   │   ├── Browse_mode/
 │   │   └── Develop_mode/
 │   │       └── develop_mode.js
 │   ├── UI/
@@ -85,7 +82,6 @@
 │   ├── Dockerfile
 │   └── docker-compose.yml
 ├── File_Automation/
-│   ├── docx_automation/
 │   └── ppt_automation/
 │       ├── generate_intro.py
 │       ├── generate_pptx.py
